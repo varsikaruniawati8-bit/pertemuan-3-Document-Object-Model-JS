@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f2;
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      width: 380px;
+      margin: 40px auto;
+      background-color: #fff0f6;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.5);
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #cc6699;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ffb6c1;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #ff99c8;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 8px 15px;
+      margin: 3px;
+    }
+
+    button:hover {
+      background-color: #ff6fa5;
+    }
+
+    #taskList {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    #taskList li {
+      background-color: #ffe6f2;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ffb6c1;
+      transition: background-color 0.3s;
+    }
+
+    #taskList li.completed {
+      text-decoration: line-through;
+      color: gray;
+      background-color: #fddde6;
+    }
+
+    .close {
+      color: #ff4d88;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close:hover {
+      color: #e60073;
+    }
+
+    /* Area pengaturan tampilan */
+    .controls {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    select, input[type="range"] {
+      margin: 5px;
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #ffb6c1;
+    }
+
+    .dark-mode {
+      background-color: #1e1e1e;
+      color: white;
+    }
+
+    .dark-mode .container {
+      background-color: #2b2b2b;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>My To-Do List</h2>
+
+    <!-- 🔸 Bagian pengaturan tampilan -->
+    <div class="controls">
+      <label>Background: </label>
+      <select id="bgColor" onchange="changeBackground()">
+        <option value="#ffe6f2">Pink Soft</option>
+        <option value="#cce7ff">Blue Soft</option>
+        <option value="#e8f9e9">Green Soft</option>
+        <option value="#fff3cd">Yellow Soft</option>
+      </select>
+
+      <br>
+      <label>Font Size: </label>
+      <input type="range" id="fontSize" min="12" max="24" value="16" oninput="changeFontSize(this.value)">
+      <br>
+      <button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+      <button onclick="changeFontStyle()">Change Font Style</button>
+    </div>
+
+    <!-- 🔸 Bagian daftar tugas -->
+    <input type="text" id="newTask" placeholder="Add a new task...">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let darkMode = false;
+    let fontSerif = false;
+
+    function addTask() {
+      const taskInput = document.getElementById("newTask");
+      const taskText = taskInput.value.trim();
+      if (taskText === "") return alert("Please enter a task!");
+
+      const li = document.createElement("li");
+      li.textContent = taskText;
+
+      // klik untuk mark complete
+      li.onclick = function() {
+        li.classList.toggle("completed");
+      };
+
+      // double click untuk edit
+      li.ondblclick = function() {
+        editTask(li);
+      };
+
+      const closeBtn = document.createElement("span");
+      closeBtn.textContent = "✖";
+      closeBtn.className = "close";
+      closeBtn.onclick = function(event) {
+        event.stopPropagation();
+        li.remove();
+      };
+
+      li.appendChild(closeBtn);
+      document.getElementById("taskList").appendChild(li);
+      taskInput.value = "";
+    }
+
+    function editTask(element) {
+      const oldText = element.firstChild.textContent;
+      const newText = prompt("Edit your task:", oldText);
+      if (newText !== null && newText.trim() !== "") {
+        element.firstChild.textContent = newText.trim();
+      }
+    }
+
+    function changeBackground() {
+      const color = document.getElementById("bgColor").value;
+      document.body.style.backgroundColor = color;
+    }
+
+    function changeFontSize(size) {
+      document.body.style.fontSize = size + "px";
+    }
+
+    function toggleDarkMode() {
+      darkMode = !darkMode;
+      document.body.classList.toggle("dark-mode", darkMode);
+    }
+
+    function changeFontStyle() {
+      fontSerif = !fontSerif;
+      document.body.style.fontFamily = fontSerif ? "Georgia, serif" : "'Poppins', sans-serif";
+    }
+  </script>
+
+</body>
+</html>
+
